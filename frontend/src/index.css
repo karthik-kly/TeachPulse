@@ -1,0 +1,39 @@
+@import 'tailwindcss';
+
+/* Tailwind v4 keeps its configuration here: these tokens create the utility classes. */
+@theme {
+  --font-sans: 'Schibsted Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Source Serif 4 Variable', ui-serif, Georgia, serif;
+  --color-ink: #14181f;
+  --color-slate: #555f6e;
+  --color-rule: #dde2e8;
+  --color-wash: #f4f6f8;
+  --color-signal: #1d3fd1;
+  --color-signal-dark: #152f9e;
+  --color-alert: #b42318;
+}
+
+@layer base {
+  body { @apply bg-white text-ink font-sans antialiased; }
+  h1, h2, h3 { text-wrap: balance; }
+  :focus-visible { outline: 2px solid var(--color-signal); outline-offset: 2px; }
+  button:not(:disabled), select, summary { cursor: pointer; }
+}
+
+/* A utility (not a component class) so btn-primary and btn-ghost can @apply it. */
+@utility btn {
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-4 text-sm font-semibold transition-colors disabled:opacity-50;
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8; }
+  .btn-primary { @apply btn bg-signal text-white hover:bg-signal-dark; }
+  .btn-ghost { @apply btn border border-rule bg-white text-ink hover:border-ink; }
+  .field { @apply min-h-11 w-full rounded-md border border-rule bg-white px-3 text-base text-ink placeholder:text-slate focus:border-signal; }
+  /* Whole card is clickable through the headline link; other controls sit above it. */
+  .cover-link::after { content: ''; position: absolute; inset: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
